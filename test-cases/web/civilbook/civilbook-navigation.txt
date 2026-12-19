@@ -1,0 +1,8 @@
+﻿# TAGS: @smoke @regression
+URL: https://uat.civilbook.in/login
+1. Type "Admin@fugenwebtech.com" into the Email field
+2. Type "Admin@Civilbook" into the Password field
+3. Click the Sign In button
+4. Wait 5 seconds
+5. Click the Total Dept Users card on the dashboard
+VERIFY: The User List Management screen is visible with Total Records: 1489 and the user list table displayed

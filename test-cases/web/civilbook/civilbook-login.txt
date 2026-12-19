@@ -1,0 +1,13 @@
+﻿# TAGS: @smoke @regression
+URL: https://uat.civilbook.in/login
+1. Type "Admin@fugenwebtech.com" into the Email field
+2. Type "Admin@Civilbook" into the Password field
+3. Click the eye icon inside the right side of the Password field
+4. Click the Sign In button
+5. Wait 5 seconds
+6. Click the profile icon at the top right
+7. Wait 2 seconds
+8. Click the LOGOUT button
+9. Wait 1 second
+10. Click "Logout"
+VERIFY: "Sign In" is visible

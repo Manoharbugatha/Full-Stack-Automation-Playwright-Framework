@@ -1,0 +1,124 @@
+﻿---
+TEST: Admin Login @smoke @regression
+POST /api/login
+BODY: {"email":"{{admin_username}}","password":"{{admin_password}}","deviceGetInfo":{"browser":"Chrome 159.0.0.0","os":"Windows","deviceType":"desktop","deviceName":"Unknown Device"}}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+SAVE TOKEN: data.api_token
+SAVE VAR: admin_id = data.id
+SAVE VAR: admin_email = data.email
+SAVE VAR: admin_role = data.role
+SAVE VAR: admin_profile_image = data.profile_image
+RESPONSE KEY FIELDS: status, data.id, data.first_name, data.email, data.role, data.permissions[], data.api_token, data.profile_image
+---
+TEST: Update Call Status @smoke @regression
+PUT /api/update-call-status
+BODY: {"user_id":"{{admin_id}}","call_status":"0"}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: success, message
+---
+TEST: Create Recent Activity @smoke @regression
+POST /api/recent-activities
+BODY: {"user_id":"{{admin_id}}","ip_address":"client","browser_name":"Chrome 159.0.0.0","device_type":"desktop","os":"Windows","activity_type":"AUTHENTICATION"}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: success, message
+---
+TEST: Subscribe Admin Topic @smoke @regression
+POST /api/subscribe-topic
+BODY: {"token":"<device_push_token>","userId":"{{admin_id}}"}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: success, topic
+---
+TEST: Notification Count @smoke @regression
+GET /api/get_notification_count
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: notification count fields (verify in response; captured 200)
+---
+TEST: Department Line Chart Analysis @smoke @regression
+GET /api/line-chart-analysis?filter=7d
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: chart-series fields (captured 200)
+---
+TEST: Repairs Line Chart Analysis @smoke @regression
+GET /api/repairsLine-chart-analysis?filter=7d
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: chart-series fields (captured 200)
+---
+TEST: Department Pie Chart Analysis @smoke @regression
+GET /api/dept-piechartanalysis
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: chart/pie fields (captured 200)
+---
+TEST: Recent Activities @smoke @regression
+POST /api/recent-activities
+BODY: {"user_id":"{{admin_id}}","ip_address":"client","browser_name":"Chrome 159.0.0.0","device_type":"desktop","os":"Windows","activity_type":"AUTHENTICATION"}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: success, message
+---
+TEST: Recent Activities (GET) @smoke @regression
+GET /api/recent-activities
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: activity records (captured 200)
+---
+TEST: Dashboard Data @smoke @regression
+GET /api/dashboardData
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: dashboard aggregates/activity fields (captured 200)
+---
+TEST: Department Dashboard Data @smoke @regression
+GET /api/deptDashboardData
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: department dashboard aggregates (captured 200)
+---
+TEST: Logged-in Admin Profile @smoke @regression
+GET /api/get-profile
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: id=1, username, first_name, email=admin@fugenwebtech.com, role_id=1, user_type=admin, contact_number, address, country, state, city, role_name
+---
+TEST: Department User List @smoke @regression
+GET /api/deptUserList?page=1&limit=10&search=
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: success=true, page=1, limit=10, total=1490, data[].id, data[].first_name, data[].username, data[].email, data[].contact_number, data[].user_type, data[].login_type, data[].status
+DATA NOTE: examples include user ids 24517, 24492, 24485 and emails including pandeyenterprises9170@gmail.com, ksaii2039@gmail.com, kj9097218@gmail.com
+---
+TEST: Department Service Request List @smoke @regression
+GET /api/postJobLists?page=1&limit=25&search=&entity=dept_requests
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: success=true, page=1, limit=25, total=391, post_job_list[].id, post_job_list[].title, post_job_list[].status, post_job_list[].user_status, post_job_list[].address, post_job_list[].created_at
+DATA NOTE: example request id 2741, title Generators
+---
+TEST: Department Booking / Appointment List @smoke @regression
+GET /api/bookingList?page=1&limit=10&search=&entity=bookings
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+RESPONSE KEY FIELDS: success=true, page=1, limit=10, total=104, bookings[].id, bookings[].customer_id, bookings[].provider_id, bookings[].customer, bookings[].customer_first_name, bookings[].provider, bookings[].provider_first_name, bookings[].service, bookings[].department, bookings[].status
+DATA NOTE: example booking ids 3200, 3199; customer ids 3053, 24492; provider ids 24067, 24499
+
+INTERPOLATION MAP
+LOGIN_SOURCE: data.id -> admin_id -> "{{admin_id}}"
+LOGIN_SOURCE: data.email -> admin_email -> "{{admin_email}}"
+LOGIN_SOURCE: data.role -> admin_role -> "{{admin_role}}"
+LOGIN_SOURCE: data.profile_image -> admin_profile_image -> "{{admin_profile_image}}"
+LOGIN_SOURCE: data.api_token -> Authorization Bearer token -> SAVE TOKEN data.api_token
+
+EXAMPLES
+PUT /api/update-call-status BODY: {"user_id":"{{admin_id}}","call_status":"0"}
+POST /api/recent-activities BODY: {"user_id":"{{admin_id}}","...":"..."}
+GET /api/get-profile -> verify "{{admin_id}}" / "{{admin_email}}" against response id/email
+GET /api/deptUserList -> reuse any data[].id as "{{user_id}}" for user-specific next calls
+GET /api/postJobLists -> reuse post_job_list[].id as "{{request_id}}" for request-specific next calls
+GET /api/bookingList -> reuse bookings[].id as "{{booking_id}}", bookings[].customer_id as "{{customer_id}}", and bookings[].provider_id as "{{provider_id}}"

@@ -1,0 +1,14 @@
+﻿# TAGS: @smoke @regression
+URL: https://uat.civilbook.in/login
+Type "Admin@fugenwebtech.com" into Email Address field
+Type "Admin@Civilbook" into Password field
+Click "Sign In" button
+Wait 5 seconds
+VERIFY: "Dashboard" is visible
+URL: https://uat.civilbook.in/dashboard_main
+Click "Departments" button
+Click "Providers" button
+Click "Providers List" button
+Wait 5 seconds
+URL: https://uat.civilbook.in/dept_providerlist
+VERIFY: "Department Providers" is visible

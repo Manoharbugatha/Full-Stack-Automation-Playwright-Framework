@@ -1,0 +1,144 @@
+﻿TEST: Admin Login & Token Generation @smoke @regression
+POST /api/login
+BODY: {"email": "Admin@fugenwebtech.com", "password": "Admin@Civilbook"}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+SAVE TOKEN: data.api_token
+---
+TEST: Admin Login @smoke @regression
+POST /api/login
+BODY: {"email":"admin@fugenwebtech.com","password":"Admin@Civilbook","deviceGetInfo":{"browser":"Chrome 158.0.0.0","os":"Windows","deviceType":"desktop","deviceName":"Unknown Device"}}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Update Call Status @smoke @regression
+PUT /api/update-call-status
+BODY: {"user_id":1,"call_status":"0"}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Record Authentication Activity @smoke @regression
+POST /api/recent-activities
+BODY: {"user_id":1,"ip_address":"client","browser_name":"Chrome 158.0.0.0","device_type":"desktop","os":"Windows","activity_type":"AUTHENTICATION"}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Subscribe To Topic @smoke @regression
+POST /api/subscribe-topic
+BODY: {"token":"cFW1w7FC0FBLxP60e-ml5i:APA91bFEQwboypyT-E-9fFWfvtrKYsaOETz2cEFf7kYaOPxAvkwxkenky-KZqgrIVtBHA0-klWfRJSj-Ysb4JtNjRzdDEGwAwBDfObVAaFcfVyr-hcQMnjs","userId":1}
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Notification Count @smoke @regression
+GET /api/get_notification_count
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Line Chart Analysis - 7d @smoke @regression
+GET /api/line-chart-analysis?filter=7d
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Repairs Line Chart Analysis - 7d @smoke @regression
+GET /api/repairsLine-chart-analysis?filter=7d
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Pie Chart Analysis @smoke @regression
+GET /api/dept-piechartanalysis
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Recent Activities @smoke @regression
+GET /api/recent-activities
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Dashboard Data @smoke @regression
+GET /api/dashboardData
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Dashboard Data @smoke @regression
+GET /api/deptDashboardData
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Recent Activities - Dashboard Refresh @smoke @regression
+GET /api/recent-activities
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Profile @smoke @regression
+GET /api/get-profile
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Line Chart Analysis - 7d - Dashboard Refresh @smoke @regression
+GET /api/line-chart-analysis?filter=7d
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Repairs Line Chart Analysis - 7d - Dashboard Refresh @smoke @regression
+GET /api/repairsLine-chart-analysis?filter=7d
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Departments List @smoke @regression
+GET /api/deptDepartmentsList
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Countries @smoke @regression
+GET /api/getCountries
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Provider List - Page 1 @smoke @regression
+GET /api/deptProviderList?page=1&limit=10&search=
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Provider Types @smoke @regression
+GET /api/deptProviderTypes
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Departments List - Provider Page Reload @smoke @regression
+GET /api/deptDepartmentsList
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Departments List - Provider Page Request 2 @smoke @regression
+GET /api/deptDepartmentsList
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Countries - Provider Page Reload @smoke @regression
+GET /api/getCountries
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Provider List - Page 1 - Provider Page Reload @smoke @regression
+GET /api/deptProviderList?page=1&limit=10&search=
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Provider Types - Provider Page Reload @smoke @regression
+GET /api/deptProviderTypes
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Departments List - Provider Page Request 3 @smoke @regression
+GET /api/deptDepartmentsList
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Get Department Provider List - Page 1 - Provider Page Request 3 @smoke @regression
+GET /api/deptProviderList?page=1&limit=10&search=
+EXPECT STATUS: 200
+MAX TIME: 5000ms
+---
+TEST: Fetch Dashboard Data (Authenticated) @smoke @regression
+GET /api/dashboardData
+EXPECT STATUS: 200
