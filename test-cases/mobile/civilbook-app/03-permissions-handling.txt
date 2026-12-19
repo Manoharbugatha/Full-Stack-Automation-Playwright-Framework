@@ -1,0 +1,64 @@
+﻿# TAGS: @smoke @regression
+CONFIG: autoGrantPermissions = false
+CONFIG: autoDismissPopups = false
+RESET_APP: com.civilbook.civilbookuser
+APP: com.civilbook.civilbookuser
+Wait 2 seconds
+
+# --- SCENARIO 1: INITIAL POPUPS & LOGIN WITH OTP ---
+Click "While using the app" if location popup appears
+Click "Allow" if notification popup appears
+Click "Next"
+Click "Next"
+Click "Next"
+Click "Get Started"
+Click "English" if language popup appears
+Wait 2 seconds
+
+Type "1234567890" into the Mobile Number field
+HideKeyboard
+Click the Send OTP button
+Wait 4 seconds
+
+# OTP Entry (Stops hanging by hiding keyboard & handling auto-submit)
+Click //android.widget.EditText[1]
+TypeRaw "123456"
+HideKeyboard
+Wait 1 second
+Click "Verify OTP" if verify button is visible
+Wait 4 seconds
+Click "While using the app" if audio or location popup appears
+Click close button on cashback popup if the cashback popup appears
+VERIFY: Home
+
+# --- SCENARIO 2: CAMERA & PHOTOS (DENY -> DON'T ASK AGAIN -> NO REPEATED POPUP) ---
+Click "Profile"
+Click "Edit"
+Click "Camera"
+Click "Don't allow"
+Click "Camera"
+Click "Don't allow"
+Click "Camera"
+VERIFY_NO_POPUP: While using the app
+
+# --- SCENARIO 3: GALLERY / STORAGE ACCESS ---
+Click "Gallery"
+Click "Allow" if allow popup appears
+
+# --- SCENARIO 4: MICROPHONE & CONTACTS ---
+PRESS_BACK
+Click "Request"
+Click "Microphone" if microphone option is visible
+Click "Don't allow" if deny popup appears
+Click "Contacts" if contacts option is visible
+Click "Allow" if allow popup appears
+
+# --- SCENARIO 5: REVOCATION VIA DEVICE SETTINGS ---
+OPEN_SETTINGS: com.civilbook.civilbookuser
+Click "Permissions"
+Click "Location"
+Click "Don't allow"
+PRESS_BACK
+PRESS_BACK
+PRESS_BACK
+VERIFY: Home

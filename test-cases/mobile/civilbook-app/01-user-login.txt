@@ -1,0 +1,49 @@
+﻿# TAGS: @smoke @regression
+# === SCREEN 1: APP RESET & SPLASH LAUNCH ===
+RESET_APP: com.civilbook.civilbookuser
+APP: com.civilbook.civilbookuser
+1. Wait 4 seconds
+
+# === SCREEN 2: INITIAL SYSTEM PERMISSIONS ===
+2. Click Allow if a Notification permission popup appears
+3. Wait 1 second
+4. Click While using the app if a location permission popup appears
+5. Wait 1 second
+
+# === SCREEN 3: ONBOARDING CAROUSEL ===
+6. Click Next
+7. Wait 1 second
+8. Click Next
+9. Wait 1 second
+10. Click Next
+11. Wait 1 second
+12. Click "Get Started"
+13. Wait 2 seconds
+
+# === SCREEN 4: LANGUAGE SELECTION MODAL ===
+14. Click "English"
+15. Wait 1 second
+
+# === SCREEN 5: MOBILE NUMBER ENTRY & KEYBOARD DISMISS ===
+16. Click //android.widget.EditText[1]
+17. ClearField
+18. TypeRaw "1234567890"
+19. HideKeyboard
+20. Wait 1 second
+21. Click "Send OTP"
+22. Wait 5 seconds
+
+# === SCREEN 6: 6-BOX OTP VERIFICATION ===
+23. Click //android.widget.EditText[1]
+24. TypeRaw "123456"
+25. Click "Verify OTP" if Verify OTP appears
+26. Wait 5 seconds
+
+# === SCREEN 7: POST-LOGIN PERMISSIONS, CASHBACK MODAL & HOME DASHBOARD ===
+27. Click While using the app if a record audio permission popup appears
+28. Wait 2 seconds
+29. Click "Close" if a cashback popup appears
+30. Wait 2 seconds
+VERIFY: "Need a service"
+'@ | Set-Content -Path "test-cases/mobile/civilbook-app/01-user-login.txt" -Encoding UTF8
+

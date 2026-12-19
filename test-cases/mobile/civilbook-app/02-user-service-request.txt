@@ -1,0 +1,44 @@
+﻿# TAGS: @smoke @regression
+# === SCREEN 1: COLD LAUNCH TO DASHBOARD & POPUP DISMISS ===
+STOP_APP: com.civilbook.civilbookuser
+APP: com.civilbook.civilbookuser
+1. Wait 4 seconds
+2. Click the X close button on the cashback popup if the cashback popup appears
+3. Wait 1 second
+WAIT_FOR: The CivilBook Home dashboard with bottom navigation bar is visible
+
+# === SCREEN 2: BOTTOM NAVIGATION BAR -> MY SERVICE REQUESTS -> + REQUEST NEW SERVICE ===
+4. Click the Request tab with the question mark icon in the bottom navigation bar between Home and Appointment (do not click the white Request button inside the Need a service banner)
+WAIT_FOR: The My Service Requests screen with the + Request New Service floating button is visible
+5. Click the blue + Request New Service floating button at the bottom right
+WAIT_FOR: The Service / Quotation request form with Service Name field is visible
+
+# === SCREEN 3: SERVICE NAME AUTOCOMPLETE (EXACT "Cement") ===
+6. Click the Service Name input field
+7. Type "cement" into the Service Name input field
+8. Wait 2 seconds
+9. Click on the exact suggestion option labeled "Cement" (not related items like Cement Work or Cement Bags)
+10. Wait 1 second
+
+# === SCREEN 4: SERVICE LOCATION ("Use Current Location") ===
+11. Click the Service Location input field
+12. Wait 1 second
+13. Click Use Current Location
+14. Click While using the app if a location permission popup appears
+15. Wait 2 seconds
+
+# === SCREEN 5: SERVICE DESCRIPTION (100 CHARACTERS) & SUBMIT ===
+16. Click the Service Description input field
+17. Type "The, quick brown fox jumps over the lazy dog sleepy handmade young blanket bicycle librarian summer." into the Service Description input field
+18. HideKeyboard
+19. Wait 1 second
+20. SwipeDown
+21. Click the Submit button
+
+# === SCREEN 6: TERMS & CONDITIONS POPUP & CONFIRM REQUEST ===
+WAIT_FOR: The Terms and Conditions confirmation popup is visible
+22. Click the tick mark checkbox for Terms and Conditions
+23. Wait 1 second
+24. Click the Confirm Request button
+25. Wait 3 seconds
+VERIFY: The service request has been submitted successfully and the My Service Requests screen is visible

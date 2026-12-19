@@ -1,0 +1,48 @@
+﻿{
+    "name":  "playwright-unified-qa-framework",
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "index.js",
+    "scripts":  {
+                    "test":  "npx playwright test",
+                    "mobile":  "node scripts/run-case.js mobile",
+                    "web":  "node scripts/run-case.js web",
+                    "report":  "node scripts/open-report.js playwright",
+                    "report:visual":  "node scripts/open-report.js visual",
+                    "api":  "node scripts/run-api.js",
+                    "db":  "node scripts/run-db.js",
+                    "api:report":  "npm run api \u0026\u0026 npm run report:visual -- api-execution",
+                    "db:inspect":  "node scripts/inspect-db.js",
+                    "perf":  "node scripts/run-perf.js",
+                    "web:one":  "npx playwright test tests/web/ -g",
+                    "api:one":  "npx playwright test tests/api/ -g",
+                    "db:one":  "npx playwright test tests/database/ -g",
+                    "mobile:one":  "npx playwright test tests/mobile/ -g",
+                    "test:all":  "npx playwright test",
+                    "perf:one":  "npx playwright test tests/performance/ --reporter=list -g",
+                    "perf:repeat":  "npx playwright test tests/performance/ --reporter=list --repeat-each",
+                    "perf:report":  "powershell -NoProfile -Command \"$d = Get-Date -Format yyyy-MM-dd; $latest = Get-ChildItem reports\\$d\\performance -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if ($latest) { Start-Process (Join-Path $latest.FullName perf-report.html) } else { Write-Host No performance reports found for $d }\"",
+                    "report:all":  "node scripts/master-dashboard.js",
+                    "smoke":  "npx playwright test tests/api/ tests/database/ tests/web/ --grep @smoke",
+                    "regression":  "npx playwright test tests/api/ tests/database/ tests/web/ --grep @regression",
+                    "negative":  "npx playwright test tests/api/ tests/database/ tests/web/ --grep @negative",
+                    "smoke:mobile":  "npx playwright test tests/mobile/ --grep @smoke"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "dependencies":  {
+                         "@midscene/web":  "^1.18.1",
+                         "dotenv":  "^18.0.10",
+                         "mysql2":  "^3.26.1",
+                         "playwright":  "^1.65.1"
+                     },
+    "devDependencies":  {
+                            "@midscene/android":  "^1.19.0",
+                            "@playwright/test":  "^1.65.1",
+                            "webdriverio":  "^9.32.0"
+                        }
+}

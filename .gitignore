@@ -1,0 +1,19 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Playwright & Midscene Reports / Test Artifacts (Large files)
+reports/
+playwright-report/
+test-results/
+midscene_run/
+blob-report/
+playwright/.cache/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.playwright-mcp/

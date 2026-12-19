@@ -1,0 +1,75 @@
+﻿# ==============================================================================
+# UNIFIED PERFORMANCE TEST SUITE (DATA-DRIVEN)
+# Future lo kotha flows add cheyadaniki kevalam ee file lo "---" tho block add cheyandi.
+# ==============================================================================
+
+TEST: 1. Desktop Web Full Page Read & Vitals - CivilBook UAT
+TYPE: WEB
+DEVICE: desktop
+URL: https://uat.civilbook.in
+MAX_LOAD_MS: 20000
+MAX_TTFB_MS: 2000
+---
+TEST: 2. Android APK Open and Close - CivilBook User App
+TYPE: APK
+PACKAGE: com.civilbook.civilbookuser
+ACTIVITY: .MainActivity
+MAX_LAUNCH_MS: 6000
+MAX_MEMORY_MB: 450
+---
+TEST: 3. Android APK Open and Close - CivilBook Provider App
+TYPE: APK
+PACKAGE: com.civilbook.civilbookprovider
+ACTIVITY: .MainActivity
+MAX_LAUNCH_MS: 6000
+MAX_MEMORY_MB: 450
+---
+TEST: 4. API Concurrent Load - Login Endpoint (50 VUs, 300 Requests)
+TYPE: API
+METHOD: POST
+URL: https://backenduat.civilbook.in/api/login
+BODY: {"email":"Admin@fugenwebtech.com","password":"Admin@Civilbook"}
+VUS: 50
+REQUESTS: 300
+MAX_P95_MS: 8000
+MAX_ERROR_PCT: 0
+---
+TEST: 5. Authenticated API Load - Update Call Status (10 VUs, 3 Requests)
+TYPE: API
+AUTH: true
+METHOD: PUT
+URL: https://backenduat.civilbook.in/api/update-call-status
+BODY: {"user_id":1,"call_status":"0"}
+VUS: 10
+REQUESTS: 3
+MAX_P95_MS: 2000
+MAX_ERROR_PCT: 0
+
+# ==============================================================================
+# FUTURE FLOW TEMPLATES (Uncomment & edit when adding new performance tests)
+# ==============================================================================
+# ---
+# TEST: 6. Authenticated Web Page Speed
+# TYPE: WEB
+# DEVICE: desktop
+# LOGIN_FIRST: true
+# URL: https://uat.civilbook.in/dashboard
+# MAX_LOAD_MS: 20000
+# MAX_TTFB_MS: 2000
+# ---
+# TEST: 7. New Android APK Screen / App
+# TYPE: APK
+# PACKAGE: com.civilbook.civilbookuser
+# ACTIVITY: .MainActivity
+# MAX_LAUNCH_MS: 5000
+# MAX_MEMORY_MB: 400
+# ---
+# TEST: 8. New Authenticated API Load
+# TYPE: API
+# AUTH: true
+# METHOD: GET
+# URL: https://backenduat.civilbook.in/api/your-endpoint
+# VUS: 15
+# REQUESTS: 50
+# MAX_P95_MS: 2000
+# MAX_ERROR_PCT: 0

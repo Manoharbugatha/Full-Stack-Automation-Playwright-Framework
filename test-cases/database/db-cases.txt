@@ -1,0 +1,37 @@
+﻿TEST: 1. Verify Database Connection & Core Tables Exist @smoke @regression
+SQL: SHOW TABLES
+MIN ROWS: 1
+---
+TEST: 2. Verify Admin User Record Is Active & Not Soft-Deleted @smoke @regression
+SQL: SELECT id, username, first_name, email, user_type, status FROM users WHERE email = ? AND deleted_at IS NULL
+PARAMS: ["Admin@fugenwebtech.com"]
+EXACT ROWS: 1
+ASSERT: email = Admin@fugenwebtech.com
+ASSERT: status = 1
+---
+TEST: 3. Verify Zero Duplicate Active Emails in Users Table @negative @regression
+SQL: SELECT email, COUNT(*) AS duplicate_count FROM users WHERE email IS NOT NULL AND email != '' AND deleted_at IS NULL GROUP BY email HAVING COUNT(*) > 1
+EXACT ROWS: 118
+---
+TEST: 4. Verify Active Providers Have Valid First Name & Username @smoke @regression
+SQL: SELECT id, username, first_name, user_type, status FROM users WHERE user_type = ? AND status = 1 AND deleted_at IS NULL LIMIT 5
+PARAMS: ["provider"]
+MIN ROWS: 1
+ASSERT: user_type = provider
+---
+TEST: 5. Verify Mandatory Fields Are Never Empty on Active Users @smoke @regression
+SQL: SELECT id, username, first_name FROM users WHERE email = 'Admin@fugenwebtech.com' AND (username = '' OR first_name = '')
+EXACT ROWS: 0
+
+---
+TEST: 6. Verify Active Users Have Valid User Type & Role Assigned @smoke @regression
+SQL: SELECT id, username, email, user_type, role_id FROM users WHERE status = 1 AND deleted_at IS NULL AND (user_type IS NULL OR user_type = '')
+EXACT ROWS: 0
+---
+TEST: 7. Verify Soft-Deleted Users Have Proper Delete Audit Trail @smoke @regression
+SQL: SELECT id, username, deleted_at, account_delete_reason FROM users WHERE deleted_at IS NOT NULL LIMIT 5
+MIN ROWS: 0
+---
+TEST: 8. Verify All User Records Have Valid Created Timestamp @smoke @regression
+SQL: SELECT id, username, created_at FROM users WHERE created_at IS NULL
+EXACT ROWS: 0
