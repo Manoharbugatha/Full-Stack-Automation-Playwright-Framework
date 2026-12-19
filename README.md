@@ -98,7 +98,7 @@ npm run mobile -- <file-name>
 ---
 
 ## Reporting & Dashboard
-
+<img width="1782" height="1311" alt="Screenshot_19-12-2026_214713_" src="https://github.com/user-attachments/assets/07b84dcd-79fe-463b-be4e-7f777c2427b5" />
 Reports are organized daily inside `reports/YYYY-MM-DD/`:
 - **Master Dashboard:** `reports/YYYY-MM-DD/master-dashboard.html` (`npm run report:all`)
 - **Visual / Suite Reports:** `reports/YYYY-MM-DD/midscene-visual/`
